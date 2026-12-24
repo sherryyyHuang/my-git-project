@@ -20,7 +20,7 @@ def check_inputs(amount, rate, years):
 def compound_value(principal, rate, years):
     """一筆錢存 years 年，每年複利一次，回傳到期金額。"""
     check_inputs(principal, rate, years)
-    return principal * (1 + rate) ** years
+    return principal * (1 + rate * years)
 
 
 def monthly_saving_value(monthly, rate, years):
