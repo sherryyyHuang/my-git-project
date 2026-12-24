@@ -21,6 +21,10 @@ def monthly_saving_value(monthly, rate, years):
 
 def years_to_goal(principal, rate, goal):
     """回傳本金要存滿幾年才會達到目標金額。"""
+    if principal <= 0:
+        raise ValueError("本金必須大於 0")
+    if rate <= 0:
+        raise ValueError("年利率必須大於 0，否則永遠達不到目標")
     years = 0
     while compound_value(principal, rate, years) < goal:
         years += 1
@@ -31,3 +35,9 @@ if __name__ == "__main__":
     print(f"單筆存款到期金額：{compound_value(PRINCIPAL, RATE, YEARS):,.0f} 元")
     print(f"每月存款到期金額：{monthly_saving_value(MONTHLY, RATE, YEARS):,.0f} 元")
     print(f"存到 {GOAL:,} 元需要：{years_to_goal(PRINCIPAL, RATE, GOAL)} 年")
+
+    # 示範輸入檢查：利率填 0 會被擋下來
+    try:
+        years_to_goal(PRINCIPAL, 0, GOAL)
+    except ValueError as error:
+        print(f"輸入檢查：{error}")
